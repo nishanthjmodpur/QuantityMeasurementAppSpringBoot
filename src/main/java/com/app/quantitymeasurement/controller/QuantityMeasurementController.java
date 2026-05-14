@@ -14,6 +14,7 @@ import com.app.quantitymeasurement.service.IQuantityMeasurementService;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/v1/quantities")
 @Tag(name = "Quantity Measurements", description = "REST API for quantity measurement operations")
@@ -96,6 +97,4 @@ public class QuantityMeasurementController {
         List<QuantityMeasurementDTO> errors = service.getErrorHistory();
         return ResponseEntity.ok(errors);
     }
-    
-    
 }

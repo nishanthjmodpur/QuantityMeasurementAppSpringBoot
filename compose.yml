@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+
+  mysql:
+    image: 992382440222.dkr.ecr.ap-south-1.amazonaws.com/qmasb-mysql:latest
+    container_name: qmasb-mysql
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: quantitydb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppassword
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - quantity-network
+
+
+  quantity-api:
+    image: 992382440222.dkr.ecr.ap-south-1.amazonaws.com/qmasb-app:latest
+    container_name: quantity-api
+
+    restart: always
+
+    depends_on:
+      - mysql
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/quantitydb
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: apppassword
+
+    networks:
+      - quantity-network
+
+
+volumes:
+  mysql-data:
+
+networks:
+  quantity-network:
+    driver: bridge
